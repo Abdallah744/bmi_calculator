@@ -1,19 +1,17 @@
-
 // ignore_for_file: sized_box_for_whitespace, unnecessary_import, must_be_immutable
 // import 'package:bmi_calculator_app/BMI_Screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../../login/login_screen.dart';
+class BMI_Result extends StatefulWidget {
+  int age = 25;
+  double weight = 81;
+  String gender = 'Male';
+  double height = 183.5;
+  double bmiResult = 18.9;
 
-class BMI_Result extends StatefulWidget{
-   int age = 25;
-   double weight = 81;
-   String gender = 'Male';
-   double height = 183.5;
-   double bmiResult = 18.9;
-
-  BMI_Result({super.key,
+  BMI_Result({
+    super.key,
     required this.age,
     required this.weight,
     required this.gender,
@@ -40,7 +38,6 @@ class _BMI_ResultState extends State<BMI_Result> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,174 +51,162 @@ class _BMI_ResultState extends State<BMI_Result> {
             fontWeight: FontWeight.w800,
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => LoginScreen()));
-            },
-            icon: Icon(
-              Icons.home,
-              color: Colors.black,
-              size: 35.0,
-            ),
-          ),
-        ],
       ),
       body: Container(
         width: double.infinity,
         child: Column(
           children: [
             Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  top: 20.0,
-                  start: 20.0,
-                  end: 15.0,
-                  bottom: 10.0,
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.amber,
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          child: Text(
-                            'Name: ',
-                            style: TextStyle(
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.deepPurple,
-                            ),
-                          ),
+              padding: const EdgeInsetsDirectional.only(
+                top: 20.0,
+                start: 20.0,
+                end: 15.0,
+                bottom: 10.0,
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.amber,
+                          borderRadius: BorderRadius.circular(8.0),
                         ),
-                        SizedBox(width: 15.0,),
-                        Text(
-                          name,
+                        child: Text(
+                          'Name: ',
                           style: TextStyle(
                             fontSize: 25.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.deepPurple,
                           ),
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 15.0,),
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.amber,
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          child: Text(
-                            'Weight: ',
-                            style: TextStyle(
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.deepPurple,
-                            ),
-                          ),
+                      ),
+                      SizedBox(width: 15.0),
+                      Text(
+                        name,
+                        style: TextStyle(
+                          fontSize: 25.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
                         ),
-                        SizedBox(width: 15.0,),
-                        Text(
-                          '${widget.age} Kg',
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15.0),
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.amber,
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        child: Text(
+                          'Weight: ',
                           style: TextStyle(
                             fontSize: 25.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.deepPurple,
                           ),
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 15.0,),
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.amber,
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          child: Text(
-                            'Height: ',
-                            style: TextStyle(
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.deepPurple,
-                            ),
-                          ),
+                      ),
+                      SizedBox(width: 15.0),
+                      Text(
+                        '${widget.age} Kg',
+                        style: TextStyle(
+                          fontSize: 25.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
                         ),
-                        SizedBox(width: 15.0,),
-                        Text(
-                          '${widget.height.toStringAsFixed(2)} cm',
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15.0),
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.amber,
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        child: Text(
+                          'Height: ',
                           style: TextStyle(
                             fontSize: 25.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.deepPurple,
                           ),
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 15.0,),
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.amber,
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          child: Text(
-                            'Age: ',
-                            style: TextStyle(
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.deepPurple,
-                            ),
-                          ),
+                      ),
+                      SizedBox(width: 15.0),
+                      Text(
+                        '${widget.height.toStringAsFixed(2)} cm',
+                        style: TextStyle(
+                          fontSize: 25.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
                         ),
-                        SizedBox(width: 15.0,),
-                        Text(
-                          '${widget.age} Years',
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15.0),
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.amber,
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        child: Text(
+                          'Age: ',
                           style: TextStyle(
                             fontSize: 25.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.deepPurple,
                           ),
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 15.0,),
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.amber,
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          child: Text(
-                            'Gender: ',
-                            style: TextStyle(
-                              fontSize: 25.0,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.deepPurple,
-                            ),
-                          ),
+                      ),
+                      SizedBox(width: 15.0),
+                      Text(
+                        '${widget.age} Years',
+                        style: TextStyle(
+                          fontSize: 25.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
                         ),
-                        SizedBox(width: 15.0,),
-                        Text(
-                          widget.gender,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15.0),
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.amber,
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        child: Text(
+                          'Gender: ',
                           style: TextStyle(
                             fontSize: 25.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.deepPurple,
                           ),
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 15.0,),
-                  ],
-                )
+                      ),
+                      SizedBox(width: 15.0),
+                      Text(
+                        widget.gender,
+                        style: TextStyle(
+                          fontSize: 25.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15.0),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -244,7 +229,7 @@ class _BMI_ResultState extends State<BMI_Result> {
                         color: Colors.deepPurple,
                       ),
                     ),
-                    SizedBox(height: 6.0,),
+                    SizedBox(height: 6.0),
                     Text(
                       widget.bmiResult.toStringAsFixed(2),
                       style: TextStyle(
@@ -253,7 +238,7 @@ class _BMI_ResultState extends State<BMI_Result> {
                         color: Colors.deepPurple,
                       ),
                     ),
-                    SizedBox(height: 6.0,),
+                    SizedBox(height: 6.0),
                     Text(
                       'Status: $status',
                       style: TextStyle(
@@ -283,9 +268,8 @@ class _BMI_ResultState extends State<BMI_Result> {
                         fontWeight: FontWeight.bold,
                         color: Colors.lightBlueAccent,
                       ),
-
                     ),
-                    SizedBox(height: 10.0,),
+                    SizedBox(height: 10.0),
                     Text(
                       'BMI score between 18.5 and 24.9: Normal',
                       style: TextStyle(
@@ -294,7 +278,7 @@ class _BMI_ResultState extends State<BMI_Result> {
                         color: Colors.lightGreen,
                       ),
                     ),
-                    SizedBox(height: 10.0,),
+                    SizedBox(height: 10.0),
                     Text(
                       'BMI score between 25 and 29.9: Overweight',
                       style: TextStyle(
@@ -303,7 +287,7 @@ class _BMI_ResultState extends State<BMI_Result> {
                         color: Colors.orange,
                       ),
                     ),
-                    SizedBox(height: 10.0,),
+                    SizedBox(height: 10.0),
                     Text(
                       'BMI score greater than 30: Obese',
                       style: TextStyle(
@@ -312,7 +296,7 @@ class _BMI_ResultState extends State<BMI_Result> {
                         color: Colors.red,
                       ),
                     ),
-                    SizedBox(height: 10.0,),
+                    SizedBox(height: 10.0),
                   ],
                 ),
               ),
